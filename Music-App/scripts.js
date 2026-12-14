@@ -1,7 +1,5 @@
 const loginForm = document.getElementById("loginForm");
 const loginFeedback = document.getElementById("loginFeedback");
-let musicList = [];
-
 
 if (loginForm) {
   loginForm.addEventListener("submit", function (e) {
@@ -71,5 +69,35 @@ if (logoutButton) {
   logoutButton.addEventListener("click", () => {
     localStorage.removeItem("loggedIn");
     window.location.href = "index.html";
+  });
+}
+
+// MyLibrary scripts
+
+const addSongBtn = document.getElementById("addSongBtn");
+const addSong = document.getElementById("NewSongForm");
+
+if (addSong) {
+
+  addSong.addEventListener("submit", function (e) {
+    let musicList = [];
+    e.preventDefault();
+
+    const artist = document.getElementById("Artist").value;
+    const title = document.getElementById("Title").value;
+    const album = document.getElementById("Album").value;
+    const category = document.getElementById("Category").value;
+
+    const newSong = {
+      artist: artist,
+      title: title,
+      album: album,
+      category: category,
+    };
+
+    musicList.push(newSong);
+
+    console.log(musicList);
+    addSong.reset();
   });
 }

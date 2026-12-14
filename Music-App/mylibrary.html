@@ -1,11 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title>My Library</title>
-    <link rel="stylesheet" src="styles.css"> 
+    <link rel="stylesheet" src="myLibrary.css" />
   </head>
   <body>
     <h1>My Library</h1>
-    <button></button>
+    <button id="addSongBtn">Add a song</button>
+    <div>
+      <form class="hidden" id="NewSongForm">
+        Add a new song!
+        <span>Artist</span>
+        <input type="text" id="Artist" placeholder="Artist" required />
+        <span>Title</span>
+        <input type="text" id="Title" placeholder="Title" required />
+        <span>Album</span>
+        <input type="text" id="Album" placeholder="Category" required />
+        <span>Category</span>
+        <input type="text" id="Category" placeholder="Category" required />
+        <span>Album Cover</span>
+        <input
+          type="file"
+          accept=".jpg,.png"
+          id="coverImage"
+          placeholder="CoverImage"
+        />
+        <button type="submit">Add Song!</button>
+      </form>
+    </div>
+    <script src="scripts.js" defer></script>
   </body>
 </html>
