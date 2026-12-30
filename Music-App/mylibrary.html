@@ -1,33 +1,147 @@
-<!doctype html>
-<html>
-  <head>
-    <title>My Library</title>
-    <link rel="stylesheet" src="myLibrary.css" />
-  </head>
-  <body>
-    <h1>My Library</h1>
-    <button id="addSongBtn">Add a song</button>
-    <div>
-      <form class="hidden" id="NewSongForm">
-        Add a new song!
-        <span>Artist</span>
-        <input type="text" id="Artist" placeholder="Artist" required />
-        <span>Title</span>
-        <input type="text" id="Title" placeholder="Title" required />
-        <span>Album</span>
-        <input type="text" id="Album" placeholder="Category" required />
-        <span>Category</span>
-        <input type="text" id="Category" placeholder="Category" required />
-        <span>Album Cover</span>
-        <input
-          type="file"
-          accept=".jpg,.png"
-          id="coverImage"
-          placeholder="CoverImage"
-        />
-        <button type="submit">Add Song!</button>
-      </form>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+
+<body>
+  <div id="mainContainer">
+    <nav>
+      <h3>playlist.</h3>
+      <input type="text" name="pesquisar" id="pesquisar" placeholder="pesquisar">
+
+      <ul id="navInicio">
+        <li class="ulTitle">
+          <p>Início</p>
+        </li>
+        <li>
+          <button>Recomendações</button>
+        </li>
+        <li>
+          <button>Populares</button>
+        </li>
+        <li>
+          <button>Recentes</button>
+        </li>
+        <li>
+          <button>Rádio</button>
+        </li>
+      </ul>
+
+      <ul id="navBiblioteca">
+        <li class="ulTitle">
+          <p>Biblioteca</p>
+        </li>
+        <li>
+          <button>Álbuns</button>
+        </li>
+        <li>
+          <button>Playlists</button>
+        </li>
+        <li>
+          <button>Likes</button>
+        </li>
+      </ul>
+
+      <div id="navSong">
+        <div id="cover"></div>
+        <div id="navSongText">
+          <p class="songTitle">
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+      </div>
+    </nav>
+
+    <div id="contentDiv">
+      <h1>Biblioteca</h1>
+
+      <div id="albunsDiv">
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        <div class="album">
+          <div class="albumCover"></div>
+          <p class="songTitle"></p>
+            Titulo
+          </p>
+          <p class="nomeArtista">
+            Artista exemplo
+          </p>
+        </div>
+        
+        
+      </div>
     </div>
-    <script src="scripts.js" defer></script>
-  </body>
+  </div>
+</body>
+
 </html>
