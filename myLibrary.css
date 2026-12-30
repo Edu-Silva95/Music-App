@@ -1,6 +1,20 @@
-#NewSongForm {
-  display:flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+#contentDiv {
+    margin-left: 316px;
+    padding: 40px;
+    color: white;
+}
+
+.albumCover {
+    aspect-ratio: 1/1;
+    height: 240px;
+    background-color: #fafafa;
+    border-radius: 24px;
+}
+
+#albunsDiv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    margin-top: 24px;
 }
