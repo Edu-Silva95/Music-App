@@ -1,59 +1,89 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Music App</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <nav>
-    <ul>
-      <logo>
-        <img src="logo.png" alt="Music App Logo" />
-      </logo>
-      <input type="text" id="searchInput" placeholder="Search a new hit!" />
-    </ul>
-  </nav>
-  <body>
-    <header id="loginHeader">
-      <h1 id="loginTitle">Welcome to the Music App</h1>
-    </header>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>playlist.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <div id="loginContainer">
-      <h2>Login</h2>
+  <main class="page">
 
-      <form id="loginForm">
-        <input type="text" id="loginUsername" placeholder="Username" required />
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Password"
-          required
-          min="6"
-        />
-        <button type="submit">Login</button>
-      </form>
-      <p id="loginFeedback"></p>
+    <section class="panel">
+      <p class="logo">playlist.</p>
 
-      <h2>Create Account</h2>
+      <div id="landing" class="view">
+        <div class="center">
+          <h1 class="hero-title">A tua música,<br>no teu ritmo.</h1>
+          <p class="hero-text">Junta as tuas músicas, organiza playlists e descobre rádios novas.</p>
 
-      <form id="registerForm">
-        <input type="text" id="username" placeholder="Username" required />
+          <div class="buttons">
+            <button id="goSignup" class="btn btn-primary">Criar conta</button>
+            <button id="goLogin" class="btn btn-outline">Entrar</button>
+          </div>
+        </div>
 
-        <input type="password" id="password" placeholder="Password" required />
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="Confirm Password"
-          required
-        />
-        <input type="email" id="email" placeholder="Email" required />
+        <p class="note">Podes ouvir como convidado, sem conta.</p>
+      </div>
 
-        <button type="submit">Register</button>
-      </form>
+      <div id="login" class="view hidden">
+        <div class="center">
+          <h1 class="form-title">Entrar</h1>
+          <p class="form-subtitle">Bom ter-te de volta.</p>
 
-      <p id="feedback"></p>
-    </div>
-    <script src="scripts.js"></script>
-  </body>
+          <form id="loginForm">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="nome@email.com">
+
+            <label for="loginPassword">Palavra-passe</label>
+            <input id="loginPassword" name="password" type="password" placeholder="A tua palavra-passe">
+
+            <a href="#" class="small-link">Esqueci-me da palavra-passe</a>
+
+            <p id="loginMessage" class="message"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+            <button type="button" class="btn btn-outline btn-full guest">Entrar como convidado</button>
+          </form>
+
+          <p class="switch">Ainda não tens conta? <button id="loginToSignup" class="link">Criar conta</button></p>
+        </div>
+      </div>
+
+      <div id="signup" class="view hidden">
+        <div class="center">
+          <h1 class="form-title">Criar conta</h1>
+          <p class="form-subtitle">Só precisas de um email.</p>
+
+          <form id="signupForm">
+            <label for="signupName">Nome</label>
+            <input id="signupName" name="name" type="text" placeholder="O teu nome">
+
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" name="email" type="email" placeholder="nome@email.com">
+
+            <label for="signupPassword">Palavra-passe</label>
+            <input id="signupPassword" name="password" type="password" placeholder="Mínimo 8 caracteres">
+
+            <p id="signupMessage" class="message"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Criar conta</button>
+            <button type="button" class="btn btn-outline btn-full guest">Entrar como convidado</button>
+          </form>
+
+          <p class="switch">Já tens conta? <button id="signupToLogin" class="link">Entrar</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mosaic" class="mosaic"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>

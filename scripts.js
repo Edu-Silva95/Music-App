@@ -114,6 +114,7 @@ for (let c = 0; c < 3; c++) {
   mosaic.appendChild(column);
 }
 
+
 // Radio navigation
 
 const radioButton = document.getElementById("radioBtn");
