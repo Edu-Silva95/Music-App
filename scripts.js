@@ -15,7 +15,7 @@ if (loginForm) {
     }
 
     localStorage.setItem("loggedIn", "true");
-    window.location.href = "home.html";
+    window.location.href = "homepage.html";
   });
 }
 
@@ -55,7 +55,7 @@ if (registerForm) {
 
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("loggedIn", "true");
-    window.location.href = "home.html";
+    window.location.href = "homepage.html";
   });
 }
 
@@ -99,5 +99,15 @@ if (addSong) {
 
     console.log(musicList);
     addSong.reset();
+  });
+}
+
+// Radio navigation
+
+const radioButton = document.getElementById("radioBtn");
+
+if (radioButton) {
+  radioButton.addEventListener("click", () => {
+    window.location.href = "radio.html";
   });
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soundwave | Início</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="homepage.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <h2>Soundwave</h2>
+
+        <nav class="navigation">
+          <a href="homepage.html" class="active">Início</a>
+          <a href="search.html">Pesquisar</a>
+          <a href="mylibrary.html">Biblioteca</a>
+          <a href="favorites.html">Favoritos</a>
+        </nav>
+
+        <div class="playlists">
+          <h3>As tuas playlists</h3>
+          <button id="create-playlist">+ Criar playlist</button>
+          <div id="playlist-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <input
+            type="search"
+            id="search"
+            placeholder="Pesquisar músicas, artistas..."
+            aria-label="Pesquisar músicas e artistas"
+          />
+
+          <div class="user-profile">
+            <span id="username"></span>
+            <button id="logout">Terminar sessão</button>
+          </div>
+        </header>
+
+        <h1>Boa tarde, ${user}</h1>
+
+        <section class="hero">
+          <div>
+            <h1>Continua a ouvir</h1>
+            <p>Descobre a tua próxima música favorita.</p>
+            <button id="ouvitBtn">Ouvir</button>
+            <button id="heroEditBtn">Editar</button>
+            <button id="radioBtn" type="button">Radio</button>
+          </div>
+        </section>
+
+        <section class="music-section">
+          <h2>Recomendado para ti</h2>
+          <div class="music-grid" id="recommended"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
