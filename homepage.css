@@ -1,81 +1,79 @@
 .app-layout {
-  display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) var(--player-height);
-  height: 100dvh;
-}
-
-.sidebar {
-  grid-column: 1;
-  grid-row: 1;
-  background-color: var(--sidebar);
-  padding: 24px;
-  overflow-y: auto;
+  min-height: 100dvh;
 }
 
 .main-content {
-  grid-column: 2;
-  grid-row: 1;
   padding: 24px 32px;
-  overflow-y: auto;
 }
 
-.music-player {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  background-color: var(--sidebar);
-  border-top: 1px solid var(--border);
-}
-
+/*Recommended albuns section*/
 .music-section {
+  width: 100%;
   margin-bottom: 40px;
-}
+  box-sizing: border-box;
 
-.music-section h2 {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.music-section > p {
-  color: var(--text-secondary);
-  font-size: 14px;
-  margin-bottom: 20px;
+  & h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
 }
 
 .music-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 20px;
-}
-
-.music-card {
-  background-color: var(--surface);
-  padding: 12px;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.music-card:hover {
-  background-color: var(--border);
-  transform: translateY(-4px);
-}
-
-.music-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 8px;
+
+  & ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0;
+    margin: 20px 0;
+    list-style: none;
+
+    & li {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      box-sizing: border-box;
+      padding: 20px;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+/*upper section, Resume playlist*/
+
+.playListResumePlay {
+  padding: 80px 25px 50px 100px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 28px;
+  margin: 50px 0;
+  background-color: rgba(255, 255, 255, 0.1);
+
+  & p {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  & h1 {
+    margin-bottom: 10px;
+    font-size: 48px;
+  }
 }
 
-.music-card h3 {
-  font-size: 16px;
-  margin-top: 12px;
+#ouvirtBtn {
+  padding: 16px;
+  border-radius: 16px;
+  width: 119px;
+  margin-top: 20px;
+  margin-right: 10px;
 }
 
-.music-card p {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-top: 4px;
+#playListEditBtn {
+  padding: 16px;
+  width: 119px;
+  border-radius: 16px;
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
 }
