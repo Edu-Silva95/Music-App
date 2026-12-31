@@ -1,105 +1,117 @@
+const landing = document.getElementById("landing");
+const login = document.getElementById("login");
+const signup = document.getElementById("signup");
+
 const loginForm = document.getElementById("loginForm");
-const loginFeedback = document.getElementById("loginFeedback");
+const signupForm = document.getElementById("signupForm");
+const loginMessage = document.getElementById("loginMessage");
+const signupMessage = document.getElementById("signupMessage");
 
-if (loginForm) {
-  loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
+const mosaic = document.getElementById("mosaic");
 
-    const user = JSON.parse(localStorage.getItem("user") || "null");
-    const username = document.getElementById("loginUsername").value;
-    const password = document.getElementById("loginPassword").value;
+function showView(view) {
+  landing.classList.add("hidden");
+  login.classList.add("hidden");
+  signup.classList.add("hidden");
 
-    if (!user || user.username !== username || user.password !== password) {
-      loginFeedback.textContent = "Invalid username or password.";
-      return;
-    }
+  view.classList.remove("hidden");
 
-    localStorage.setItem("loggedIn", "true");
-    window.location.href = "homepage.html";
-  });
+  loginMessage.textContent = "";
+  signupMessage.textContent = "";
 }
 
-const registerForm = document.getElementById("registerForm");
+document.getElementById("goLogin").addEventListener("click", function () {
+  showView(login);
+});
 
-if (registerForm) {
-  registerForm.addEventListener("submit", function (e) {
-    e.preventDefault();
+document.getElementById("goSignup").addEventListener("click", function () {
+  showView(signup);
+});
 
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-    const email = document.getElementById("email").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const existingUser = JSON.parse(localStorage.getItem("user") || "null");
+document.getElementById("loginToSignup").addEventListener("click", function () {
+  showView(signup);
+});
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
+document.getElementById("signupToLogin").addEventListener("click", function () {
+  showView(login);
+});
 
-    if (existingUser && existingUser.username === username) {
-      alert("Username already exists!");
-      return;
-    }
+document.querySelector(".logo").addEventListener("click", function () {
+  showView(landing);
+});
 
-    if (existingUser && existingUser.email === email) {
-      alert("Email already exists!");
-      return;
-    }
+const guestButtons = document.querySelectorAll(".guest");
 
-    const user = {
-      username: username,
-      email: email,
-      password: password,
-      confirmPassword: confirmPassword,
-    };
-
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("loggedIn", "true");
-    window.location.href = "homepage.html";
+guestButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    alert("Bem-vindo(a)! Estás a entrar como convidado.");
   });
-}
+});
 
-const logoutButton = document.getElementById("logout");
+loginForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-if (logoutButton) {
-  if (localStorage.getItem("loggedIn") !== "true") {
-    window.location.href = "index.html";
+  const fd = new FormData(loginForm);
+  const email = fd.get("email");
+  const password = fd.get("password");
+
+  loginMessage.classList.remove("success");
+
+  if (email === "" || password === "") {
+    loginMessage.textContent = "Preenche o email e a palavra-passe.";
+    return;
   }
 
-  logoutButton.addEventListener("click", () => {
-    localStorage.removeItem("loggedIn");
-    window.location.href = "index.html";
-  });
-}
+  loginMessage.classList.add("success");
+  loginMessage.textContent = "Bem-vindo(a) de volta!";
+  loginForm.reset();
+});
 
-// MyLibrary scripts
+signupForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-const addSongBtn = document.getElementById("addSongBtn");
-const addSong = document.getElementById("NewSongForm");
+  const fd = new FormData(signupForm);
+  const name = fd.get("name");
+  const email = fd.get("email");
+  const password = fd.get("password");
 
-if (addSong) {
+  signupMessage.classList.remove("success");
 
-  addSong.addEventListener("submit", function (e) {
-    let musicList = [];
-    e.preventDefault();
+  if (name === "" || email === "" || password === "") {
+    signupMessage.textContent = "Preenche todos os campos.";
+    return;
+  }
 
-    const artist = document.getElementById("Artist").value;
-    const title = document.getElementById("Title").value;
-    const album = document.getElementById("Album").value;
-    const category = document.getElementById("Category").value;
+  if (password.length < 8) {
+    signupMessage.textContent = "A palavra-passe precisa de pelo menos 8 caracteres.";
+    return;
+  }
 
-    const newSong = {
-      artist: artist,
-      title: title,
-      album: album,
-      category: category,
-    };
+  signupMessage.classList.add("success");
+  signupMessage.textContent = "Conta criada! Olá, " + name + ".";
+  signupForm.reset();
+});
 
-    musicList.push(newSong);
+const covers = [
+  "linear-gradient(#586054, #96a08c)",
+  "linear-gradient(#464050, #be78a0)",
+  "linear-gradient(#3c4648, #d2be96)",
+  "linear-gradient(#282c2a, #78827d)",
+  "linear-gradient(#5a5046, #c8aa8c)"
+];
 
-    console.log(musicList);
-    addSong.reset();
-  });
+for (let c = 0; c < 3; c++) {
+  const column = document.createElement("div");
+  column.classList.add("column");
+
+  for (let i = 0; i < covers.length * 2; i++) {
+    const cover = document.createElement("div");
+    cover.classList.add("cover");
+    cover.style.backgroundImage = covers[(i + c) % covers.length];
+    column.appendChild(cover);
+  }
+
+  mosaic.appendChild(column);
 }
 
 // Radio navigation
