@@ -1,5 +1,5 @@
 :root {
-  --fundo: #1F2521;
+  --fundo: #1f2521;
   --painel: #252a25;
   --campo: #1a1e1a;
   --contorno: #353b35;
@@ -8,6 +8,10 @@
   --verde: #a9c4ab;
   --verde-escuro: #1b211c;
   --erro: #e3a39a;
+
+  --sidebar-width: 240px;
+  --player-height: 90px;
+  --border-radius: 12px;
 }
 
 * {

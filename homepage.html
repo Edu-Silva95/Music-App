@@ -10,23 +10,6 @@
 
   <body>
     <div class="app-layout">
-      <aside class="sidebar">
-        <h2>Soundwave</h2>
-
-        <nav class="navigation">
-          <a href="homepage.html" class="active">Início</a>
-          <a href="search.html">Pesquisar</a>
-          <a href="mylibrary.html">Biblioteca</a>
-          <a href="favorites.html">Favoritos</a>
-        </nav>
-
-        <div class="playlists">
-          <h3>As tuas playlists</h3>
-          <button id="create-playlist">+ Criar playlist</button>
-          <div id="playlist-list"></div>
-        </div>
-      </aside>
-
       <main class="main-content">
         <header class="topbar">
           <input
@@ -44,19 +27,26 @@
 
         <h1>Boa tarde, ${user}</h1>
 
-        <section class="hero">
-          <div>
-            <h1>Continua a ouvir</h1>
-            <p>Descobre a tua próxima música favorita.</p>
-            <button id="ouvitBtn">Ouvir</button>
-            <button id="heroEditBtn">Editar</button>
-            <button id="radioBtn" type="button">Radio</button>
-          </div>
+        <section class="playListResumePlay">
+          <p>Continua a ouvir</p>
+          <h1>Treino 2026</h1>
+          <p>48 músicas</p>
+
+          <button id="ouvirtBtn">Ouvir</button>
+          <button id="playListEditBtn">Editar</button>
+          <button id="radioBtn" type="button">Radio</button>
         </section>
 
         <section class="music-section">
           <h2>Recomendado para ti</h2>
-          <div class="music-grid" id="recommended"></div>
+          <div class="music-grid" id="recommended">
+            <ul>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
         </section>
       </main>
     </div>
