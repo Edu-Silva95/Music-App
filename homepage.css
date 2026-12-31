@@ -4,6 +4,7 @@
 
 .main-content {
   padding: 24px 32px;
+  margin-left: 332px;
 }
 
 /*Recommended albuns section*/
@@ -62,18 +63,50 @@
 }
 
 #ouvirtBtn {
-  padding: 16px;
+  padding: 0 16px;
+  height: 44px;
+  line-height: 44px;
   border-radius: 16px;
   width: 119px;
   margin-top: 20px;
   margin-right: 10px;
+  background-color: #aec6b1;
+  color: black;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#ouvirtBtn:hover {
+  background-color: #c2d5c4;
+  transform: translateY(-2px);
+  cursor: pointer;
 }
 
 #playListEditBtn {
-  padding: 16px;
+  padding: 0 16px;
+  height: 44px;
+  line-height: 44px;
   width: 119px;
   border-radius: 16px;
   background-color: transparent;
   border: 1px solid white;
   color: white;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#playListEditBtn:hover {
+  background-color: #aec6b1;
+  color: black;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+/*Media Queries*/
+
+@media (max-width: 800px) {
+  .main-content {
+    margin-left: 0;
+  }
 }

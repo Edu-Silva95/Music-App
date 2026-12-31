@@ -8,7 +8,7 @@ class commonNav extends HTMLElement {
 
 <ul id="navInicio">
     <li class="ulTitle">
-        <p>Início</p>
+        <button><a class="inicio-link" href="homepage.html">Inicio</a></button>
     </li>
     <li>
         <button>Recomendações</button>
@@ -20,7 +20,7 @@ class commonNav extends HTMLElement {
         <button>Recentes</button>
     </li>
     <li>
-        <button>Rádio</button>
+        <button><a class="radio-link" href="radio.html">Radio</a></button>
     </li>
 </ul>
 

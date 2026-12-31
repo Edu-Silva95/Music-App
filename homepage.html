@@ -6,26 +6,22 @@
     <title>Soundwave | Início</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="homepage.css" />
+    <script src="navbar.js" defer></script>
+    <script src="homepage.js" defer></script>
   </head>
 
   <body>
+    <common-nav></common-nav>
+
     <div class="app-layout">
       <main class="main-content">
         <header class="topbar">
-          <input
-            type="search"
-            id="search"
-            placeholder="Pesquisar músicas, artistas..."
-            aria-label="Pesquisar músicas e artistas"
-          />
-
           <div class="user-profile">
-            <span id="username"></span>
             <button id="logout">Terminar sessão</button>
           </div>
         </header>
 
-        <h1>Boa tarde, ${user}</h1>
+        <h1 id="greeting">Boa tarde</h1>
 
         <section class="playListResumePlay">
           <p>Continua a ouvir</p>
@@ -34,7 +30,6 @@
 
           <button id="ouvirtBtn">Ouvir</button>
           <button id="playListEditBtn">Editar</button>
-          <button id="radioBtn" type="button">Radio</button>
         </section>
 
         <section class="music-section">
@@ -51,6 +46,6 @@
       </main>
     </div>
 
-    <script src="scripts.js"></script>
+    <script src="homepage.js"></script>
   </body>
 </html>
